@@ -303,10 +303,10 @@ class DefaultAlipayClient(object):
 
         if multipart_params and len(multipart_params) > 0:
             response = do_multipart_post(self.__config.server_url, query_string, headers, params, multipart_params,
-                                         self.__config.charset, self.__config.timeout)
+                                         self.__config.charset, self.__config.timeout, self.__config.max_retries)
         else:
             response = do_post(self.__config.server_url, query_string, headers, params, self.__config.charset,
-                               self.__config.timeout)
+                               self.__config.timeout, self.__config.max_retries)
 
         return self.__parse_response(response)
 

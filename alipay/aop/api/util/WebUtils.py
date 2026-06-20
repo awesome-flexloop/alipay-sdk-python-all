@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 '''
 Created on 2017-12-20
@@ -5,29 +6,74 @@ Created on 2017-12-20
 @author: liuqun
 '''
 import json
-import os
-
 import itertools
+import mimetypes
+import os
+import threading
+import time
+import http.client as httplib
+import urllib.parse as urlparse
+from urllib.parse import quote_plus
 
 from alipay.aop.api.FileItem import FileItem
 from alipay.aop.api.constant.CommonConstants import *
-
-try:
-    import httplib
-except ImportError:
-    import http.client as httplib
-try:
-    import urlparse
-except ImportError:
-    import urllib.parse as urlparse
-try:
-    from urllib.parse import quote_plus
-except ImportError:
-    from urllib import quote_plus
-import mimetypes
-
 from alipay.aop.api.exception.Exception import *
 
+# ---- 连接池（线程本地） ----
+_CONNECTION_POOL = threading.local()
+
+def _init_pool():
+    if not hasattr(_CONNECTION_POOL, 'connections'):
+        _CONNECTION_POOL.connections = {}
+
+def _get_pooled_connection(host, port, timeout):
+    """获取或创建一个线程本地的持久 HTTP 连接。"""
+    _init_pool()
+    key = (host, port)
+    conn = _CONNECTION_POOL.connections.get(key)
+    if conn is None:
+        conn = httplib.HTTPSConnection(host=host, port=port, timeout=timeout)
+        conn.connect()
+        _CONNECTION_POOL.connections[key] = conn
+    elif conn.sock is None:
+        try:
+            conn.connect()
+        except Exception:
+            conn = httplib.HTTPSConnection(host=host, port=port, timeout=timeout)
+            conn.connect()
+            _CONNECTION_POOL.connections[key] = conn
+    return conn
+
+def _close_pooled_connections():
+    """关闭当前线程的所有池化连接。"""
+    _init_pool()
+    for conn in _CONNECTION_POOL.connections.values():
+        try:
+            conn.close()
+        except Exception:
+            pass
+    _CONNECTION_POOL.connections.clear()
+
+# ---- 请求重试 ----
+
+# 可重试的异常类型
+_RETRYABLE_EXCEPTIONS = (
+    ConnectionError,
+    TimeoutError,
+    OSError,
+    httplib.HTTPException,
+)
+
+def _is_retryable(exc):
+    """判断异常是否适合重试（网络层错误）。"""
+    if isinstance(exc, RequestException):
+        return True
+    if isinstance(exc, ResponseException):
+        return True
+    return isinstance(exc, _RETRYABLE_EXCEPTIONS)
+
+
+# ---- 核心函数 ----
 
 class MultiPartForm(object):
     """Accumulate the data to be used when posting a form."""
@@ -68,11 +114,10 @@ class MultiPartForm(object):
         # Add the form fields
         parts.extend(
             [bytes(part_boundary.encode(self.charset)),
-             bytes(('Content-Disposition: form-data; name="%s"' % name).encode(self.charset))
-                if PYTHON_VERSION_3 else ('Content-Disposition: form-data; name="%s"' % name),
+             bytes(('Content-Disposition: form-data; name="%s"' % name).encode(self.charset)),
              bytes(('Content-Type: text/plain; charset=%s' % self.charset).encode(self.charset)),
              bytes(''.encode(self.charset)),
-             bytes(value.encode(self.charset)) if PYTHON_VERSION_3 else value
+             bytes(value.encode(self.charset))
             ]
             for name, value in self.form_fields
         )
@@ -81,8 +126,7 @@ class MultiPartForm(object):
         parts.extend(
             [bytes(part_boundary.encode(self.charset)),
              bytes(('Content-Disposition: form-data; name="%s"; filename="%s"' %
-                    (field_name, filename)).encode(self.charset)) if PYTHON_VERSION_3 else
-                    ('Content-Disposition: form-data; name="%s"; filename="%s"' % (field_name, filename)),
+                    (field_name, filename)).encode(self.charset)),
              bytes(('Content-Type: %s' % content_type).encode(self.charset)),
              bytes('Content-Transfer-Encoding: binary'.encode(self.charset)),
              bytes(''.encode(self.charset)),
@@ -105,10 +149,7 @@ def url_encode(params, charset):
         value = v
         if not isinstance(value, str):
             value = json.dumps(value, ensure_ascii=False)
-        if PYTHON_VERSION_3:
-            value = quote_plus(value, encoding=charset)
-        else:
-            value = quote_plus(value)
+        value = quote_plus(value, encoding=charset)
         query_string += ("&" + k + "=" + value)
     query_string = query_string[1:]
     return query_string
@@ -119,7 +160,7 @@ def get_http_connection(url, query_string, timeout):
     host = url_parse_result.hostname
     # 默认使用 HTTPS (port 443)，与支付宝网关协议保持一致
     port = 443
-    connection = httplib.HTTPSConnection(host=host, port=port, timeout=timeout)
+    connection = _get_pooled_connection(host, port, timeout)
     if url.find("https") != 0:
         port = 80
         connection = httplib.HTTPConnection(host=host, port=port, timeout=timeout)
@@ -131,40 +172,41 @@ def get_http_connection(url, query_string, timeout):
     return url, connection
 
 
-def do_post(url, query_string=None, headers=None, params=None, charset='utf-8', timeout=15):
+def _do_post_once(url, query_string, headers, params, charset, timeout):
+    """执行单次 POST 请求（无重试）。"""
+    use_pooled = url.find("https") == 0
     url, connection = get_http_connection(url, query_string, timeout)
 
-    try:
-        connection.connect()
-    except Exception as e:
-        raise RequestException('[' + THREAD_LOCAL.uuid + ']post connect failed. ' + str(e))
     body = None
     if params:
         body = url_encode(params, charset)
     try:
         connection.request("POST", url, body=body, headers=headers)
-    except Exception as e:
+    except (httplib.HTTPException, OSError, ConnectionError) as e:
+        if use_pooled:
+            _close_pooled_connections()
         raise RequestException('[' + THREAD_LOCAL.uuid + ']post request failed. ' + str(e))
     response = connection.getresponse()
     if response.status != 200:
+        result_body = response.read()
+        try:
+            response.close()
+        except Exception:
+            pass
         raise ResponseException('[' + THREAD_LOCAL.uuid + ']invalid http status ' + str(response.status) + \
-                               ',detail body:' + response.read())
+                               ',detail body:' + str(result_body))
     result = response.read()
     try:
         response.close()
-        connection.close()
     except Exception:
         pass
     return result
 
 
-def do_multipart_post(url, query_string=None, headers=None, params=None, multipart_params=None, charset='utf-8', timeout=30):
+def _do_multipart_post_once(url, query_string, headers, params, multipart_params, charset, timeout):
+    """执行单次 multipart POST 请求（无重试）。"""
+    use_pooled = url.find("https") == 0
     url, connection = get_http_connection(url, query_string, timeout)
-
-    try:
-        connection.connect()
-    except Exception as e:
-        raise RequestException('[' + THREAD_LOCAL.uuid + ']post connect failed. ' + str(e))
 
     form = MultiPartForm(charset)
     for key, value in params.items():
@@ -181,16 +223,61 @@ def do_multipart_post(url, query_string=None, headers=None, params=None, multipa
 
     try:
         connection.request("POST", url, body=body, headers=headers)
-    except Exception as e:
+    except (httplib.HTTPException, OSError, ConnectionError) as e:
+        if use_pooled:
+            _close_pooled_connections()
         raise RequestException('[' + THREAD_LOCAL.uuid + ']post request failed. ' + str(e))
     response = connection.getresponse()
     if response.status != 200:
+        result_body = response.read()
+        try:
+            response.close()
+        except Exception:
+            pass
         raise ResponseException('[' + THREAD_LOCAL.uuid + ']invalid http status ' + str(response.status) + \
-                                ',detail body:' + response.read())
+                                ',detail body:' + str(result_body))
     result = response.read()
     try:
         response.close()
-        connection.close()
     except Exception:
         pass
     return result
+
+
+def do_post(url, query_string=None, headers=None, params=None, charset='utf-8',
+            timeout=15, max_retries=3):
+    """执行 POST 请求，带指数退避重试和连接池复用。"""
+    last_exception = None
+    for attempt in range(max_retries):
+        try:
+            return _do_post_once(url, query_string, headers, params, charset, timeout)
+        except Exception as e:
+            last_exception = e
+            if not _is_retryable(e):
+                raise
+            if attempt < max_retries - 1:
+                delay = 0.5 * (2 ** attempt)  # 0.5s, 1s, 2s
+                time.sleep(delay)
+                continue
+            raise
+    raise last_exception
+
+
+def do_multipart_post(url, query_string=None, headers=None, params=None, multipart_params=None,
+                      charset='utf-8', timeout=30, max_retries=3):
+    """执行 multipart POST 请求，带指数退避重试和连接池复用。"""
+    last_exception = None
+    for attempt in range(max_retries):
+        try:
+            return _do_multipart_post_once(url, query_string, headers, params,
+                                           multipart_params, charset, timeout)
+        except Exception as e:
+            last_exception = e
+            if not _is_retryable(e):
+                raise
+            if attempt < max_retries - 1:
+                delay = 0.5 * (2 ** attempt)
+                time.sleep(delay)
+                continue
+            raise
+    raise last_exception
