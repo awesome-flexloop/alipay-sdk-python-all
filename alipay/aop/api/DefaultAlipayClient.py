@@ -123,10 +123,11 @@ class DefaultAlipayClient(object):
         sign = ''
         if not self.__config.skip_sign:
             try:
-                if self.__config.sign_type and self.__config.sign_type == 'RSA2':
-                    sign = sign_with_rsa2(self.__config.app_private_key, sign_content, self.__config.charset)
-                else:
+                # 默认使用 RSA2(SHA-256)，仅显式指定 'RSA' 时才使用 SHA-1 旧算法
+                if self.__config.sign_type and self.__config.sign_type == 'RSA':
                     sign = sign_with_rsa(self.__config.app_private_key, sign_content, self.__config.charset)
+                else:
+                    sign = sign_with_rsa2(self.__config.app_private_key, sign_content, self.__config.charset)
             except Exception as e:
                 raise RequestException('[' + THREAD_LOCAL.uuid + ']request sign failed. ' + str(e))
             common_params[P_SIGN] = sign

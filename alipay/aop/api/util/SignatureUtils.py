@@ -31,6 +31,8 @@ def fill_public_key_marker(public_key):
     return add_start_end(public_key, "-----BEGIN PUBLIC KEY-----\n", "\n-----END PUBLIC KEY-----")
 
 
+# 注意: SHA-1 签名算法已不推荐使用，请迁移至 RSA2(SHA-256)。
+# 此函数保留仅为兼容旧版，将在未来版本中移除。
 def sign_with_rsa(private_key, sign_content, charset):
     if PYTHON_VERSION_3:
         sign_content = sign_content.encode(charset)
