@@ -117,11 +117,12 @@ def url_encode(params, charset):
 def get_http_connection(url, query_string, timeout):
     url_parse_result = urlparse.urlparse(url)
     host = url_parse_result.hostname
-    port = 80
-    connection = httplib.HTTPConnection(host=host, port=port, timeout=timeout)
-    if url.find("https") == 0:
-        port = 443
-        connection = httplib.HTTPSConnection(host=host, port=port, timeout=timeout)
+    # 默认使用 HTTPS (port 443)，与支付宝网关协议保持一致
+    port = 443
+    connection = httplib.HTTPSConnection(host=host, port=port, timeout=timeout)
+    if url.find("https") != 0:
+        port = 80
+        connection = httplib.HTTPConnection(host=host, port=port, timeout=timeout)
     url = url_parse_result.scheme + "://" + url_parse_result.hostname
     if url_parse_result.port:
         url += url_parse_result.port
