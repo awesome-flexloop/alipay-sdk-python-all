@@ -46,6 +46,10 @@ finally:
 
 requires = ["pycryptodome","rsa"]
 
+extras_require = {
+    "async": ["httpx>=0.24"],
+}
+
 setup(
     name=NAME,
     version=VERSION,
@@ -60,6 +64,7 @@ setup(
     include_package_data=True,
     platforms='any',
     install_requires=requires,
+    extras_require=extras_require,
     python_requires='>=3.8',
     classifiers=(
         'Intended Audience :: Developers',
