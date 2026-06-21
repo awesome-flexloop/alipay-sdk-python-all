@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-支付宝开放平台异步客户端 — 基于 httpx。
+支付宝开放平台异步客户端 — 基于 httpx2。
 
 用法:
     import asyncio
@@ -56,16 +56,16 @@ class AlipayAsyncClient:
     """支付宝开放平台异步客户端。
 
     与 DefaultAlipayClient 接口兼容，execute() 为异步方法。
-    使用 httpx.AsyncClient 实现非阻塞 HTTP 请求，
+    使用 httpx2.AsyncClient 实现非阻塞 HTTP 请求，
     原生支持连接池、HTTP/2、超时控制。
 
-    要求: pip install httpx
+    要求: pip install httpx2
     """
 
     def __init__(self, alipay_client_config: AlipayClientConfig, logger: Optional[Any] = None):
         self.__config = alipay_client_config
         self.__logger = logger
-        self.__http: Optional[Any] = None  # httpx.AsyncClient, created in __aenter__
+        self.__http: Optional[Any] = None  # httpx2.AsyncClient, created in __aenter__
 
     # ---- async context manager ----
 
@@ -79,12 +79,12 @@ class AlipayAsyncClient:
             self.__http = None
 
     def _create_http_client(self):
-        """创建 httpx.AsyncClient，配置连接池、超时、User-Agent。"""
+        """创建 httpx2.AsyncClient，配置连接池、超时、User-Agent。"""
         try:
-            import httpx
+            import httpx2 as httpx
         except ImportError:
             raise ImportError(
-                "AlipayAsyncClient requires httpx. Install with: pip install httpx"
+                "AlipayAsyncClient requires httpx2. Install with: pip install httpx2"
             )
 
         return httpx.AsyncClient(
@@ -320,7 +320,6 @@ class AlipayAsyncClient:
 
     async def execute(self, request) -> str:
         """执行 API 请求（异步）。"""
-        import httpx
 
         self._set_ctx()
         query_string, params = self.__prepare_request(request)
@@ -359,7 +358,7 @@ class AlipayAsyncClient:
 
     async def _do_post(self, url: str, query_string: str, params: Dict, attempt: int) -> str:
         """执行单次 POST 请求。"""
-        import httpx
+        import httpx2 as httpx
 
         full_url = url
         if '?' not in url:
@@ -393,7 +392,7 @@ class AlipayAsyncClient:
 
     async def execute_with_multipart(self, request) -> str:
         """执行带文件上传的 API 请求（异步）。"""
-        import httpx
+        import httpx2 as httpx
 
         self._set_ctx()
         query_string, params = self.__prepare_request(request)
@@ -403,7 +402,7 @@ class AlipayAsyncClient:
 
         multipart_params = request.get_multipart_params()
         files = {}
-        # 构建 httpx 兼容的 files 参数
+        # 构建 httpx2 兼容的 files 参数
         from alipay.aop.api.FileItem import FileItem
         for name, value in multipart_params.items():
             if isinstance(value, FileItem):

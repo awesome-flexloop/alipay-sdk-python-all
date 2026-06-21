@@ -4,12 +4,44 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 import asyncio
+import types
+from unittest.mock import AsyncMock
 import pytest
 
 from alipay.aop.api.AlipayClientConfig import AlipayClientConfig
 from alipay.aop.api.AlipayAsyncClient import AlipayAsyncClient
 from alipay.aop.api.constant.ParamConstants import *
 
+
+@pytest.fixture(autouse=True)
+def fake_httpx2(monkeypatch):
+    """为单元测试注入 httpx2 兼容桩，避免测试环境必须安装 httpx2。"""
+    class HTTPError(Exception):
+        pass
+
+    class Timeout:
+        def __init__(self, value):
+            self.value = value
+
+    class Limits:
+        def __init__(self, max_keepalive_connections=None, max_connections=None):
+            self.max_keepalive_connections = max_keepalive_connections
+            self.max_connections = max_connections
+
+    class AsyncClient:
+        def __init__(self, *args, **kwargs):
+            self.post = AsyncMock()
+
+        async def aclose(self):
+            pass
+
+    module = types.SimpleNamespace(
+        AsyncClient=AsyncClient,
+        Timeout=Timeout,
+        Limits=Limits,
+        HTTPError=HTTPError,
+    )
+    monkeypatch.setitem(sys.modules, "httpx2", module)
 
 @pytest.fixture
 def config():
@@ -107,7 +139,7 @@ class TestSdkExecute:
 
 
 class TestExecuteWithMock:
-    """Mock httpx 测试 execute 核心逻辑。"""
+    """Mock httpx2 测试 execute 核心逻辑。"""
 
     @pytest.mark.asyncio
     async def test_execute_success(self, config):
@@ -121,7 +153,7 @@ class TestExecuteWithMock:
 
         mock_response = '{"alipay_trade_pay_response":{"code":"10000","msg":"Success"},"sign":"mock_sign"}'
 
-        with patch('httpx.AsyncClient') as mock_client_cls:
+        with patch('httpx2.AsyncClient') as mock_client_cls:
             mock_http = AsyncMock()
             mock_resp = AsyncMock()
             mock_resp.status_code = 200

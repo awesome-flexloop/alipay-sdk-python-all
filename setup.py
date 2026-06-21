@@ -47,7 +47,7 @@ finally:
 requires = ["pycryptodome","rsa"]
 
 extras_require = {
-    "async": ["httpx>=0.24"],
+    "async": ["httpx2"],
 }
 
 setup(
