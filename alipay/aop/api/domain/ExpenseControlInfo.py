@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class ExpenseControlInfo(object):
-
-    def __init__(self):
-        self._standard_id = None
-
-    @property
-    def standard_id(self):
-        return self._standard_id
-
-    @standard_id.setter
-    def standard_id(self, value):
-        self._standard_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.standard_id:
-            if hasattr(self.standard_id, 'to_alipay_dict'):
-                params['standard_id'] = self.standard_id.to_alipay_dict()
-            else:
-                params['standard_id'] = self.standard_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = ExpenseControlInfo()
-        if 'standard_id' in d:
-            o.standard_id = d['standard_id']
-        return o
-
-
+@dataclass
+class ExpenseControlInfo(AlipayModel):
+    standard_id: Optional[str] = None

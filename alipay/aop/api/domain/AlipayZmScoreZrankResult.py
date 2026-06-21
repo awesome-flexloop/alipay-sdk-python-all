@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayZmScoreZrankResult(object):
-
-    def __init__(self):
-        self._zrank = None
-
-    @property
-    def zrank(self):
-        return self._zrank
-
-    @zrank.setter
-    def zrank(self, value):
-        self._zrank = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.zrank:
-            if hasattr(self.zrank, 'to_alipay_dict'):
-                params['zrank'] = self.zrank.to_alipay_dict()
-            else:
-                params['zrank'] = self.zrank
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayZmScoreZrankResult()
-        if 'zrank' in d:
-            o.zrank = d['zrank']
-        return o
-
-
+@dataclass
+class AlipayZmScoreZrankResult(AlipayModel):
+    zrank: Optional[str] = None

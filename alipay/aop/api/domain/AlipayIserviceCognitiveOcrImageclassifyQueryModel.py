@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayIserviceCognitiveOcrImageclassifyQueryModel(object):
-
-    def __init__(self):
-        self._image_content = None
-
-    @property
-    def image_content(self):
-        return self._image_content
-
-    @image_content.setter
-    def image_content(self, value):
-        self._image_content = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.image_content:
-            if hasattr(self.image_content, 'to_alipay_dict'):
-                params['image_content'] = self.image_content.to_alipay_dict()
-            else:
-                params['image_content'] = self.image_content
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayIserviceCognitiveOcrImageclassifyQueryModel()
-        if 'image_content' in d:
-            o.image_content = d['image_content']
-        return o
-
-
+@dataclass
+class AlipayIserviceCognitiveOcrImageclassifyQueryModel(AlipayModel):
+    image_content: Optional[str] = None

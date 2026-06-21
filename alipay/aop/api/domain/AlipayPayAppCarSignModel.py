@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayPayAppCarSignModel(object):
-
-    def __init__(self):
-        self._current_user_id = None
-
-    @property
-    def current_user_id(self):
-        return self._current_user_id
-
-    @current_user_id.setter
-    def current_user_id(self, value):
-        self._current_user_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.current_user_id:
-            if hasattr(self.current_user_id, 'to_alipay_dict'):
-                params['current_user_id'] = self.current_user_id.to_alipay_dict()
-            else:
-                params['current_user_id'] = self.current_user_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayPayAppCarSignModel()
-        if 'current_user_id' in d:
-            o.current_user_id = d['current_user_id']
-        return o
-
-
+@dataclass
+class AlipayPayAppCarSignModel(AlipayModel):
+    current_user_id: Optional[str] = None

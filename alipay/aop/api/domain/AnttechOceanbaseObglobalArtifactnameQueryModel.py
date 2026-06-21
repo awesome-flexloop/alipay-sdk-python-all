@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AnttechOceanbaseObglobalArtifactnameQueryModel(object):
-
-    def __init__(self):
-        self._query_artifact_name_request = None
-
-    @property
-    def query_artifact_name_request(self):
-        return self._query_artifact_name_request
-
-    @query_artifact_name_request.setter
-    def query_artifact_name_request(self, value):
-        self._query_artifact_name_request = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.query_artifact_name_request:
-            if hasattr(self.query_artifact_name_request, 'to_alipay_dict'):
-                params['query_artifact_name_request'] = self.query_artifact_name_request.to_alipay_dict()
-            else:
-                params['query_artifact_name_request'] = self.query_artifact_name_request
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AnttechOceanbaseObglobalArtifactnameQueryModel()
-        if 'query_artifact_name_request' in d:
-            o.query_artifact_name_request = d['query_artifact_name_request']
-        return o
-
-
+@dataclass
+class AnttechOceanbaseObglobalArtifactnameQueryModel(AlipayModel):
+    query_artifact_name_request: Optional[str] = None

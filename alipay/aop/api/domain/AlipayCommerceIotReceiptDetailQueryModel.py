@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceIotReceiptDetailQueryModel(object):
-
-    def __init__(self):
-        self._receipt_id = None
-
-    @property
-    def receipt_id(self):
-        return self._receipt_id
-
-    @receipt_id.setter
-    def receipt_id(self, value):
-        self._receipt_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.receipt_id:
-            if hasattr(self.receipt_id, 'to_alipay_dict'):
-                params['receipt_id'] = self.receipt_id.to_alipay_dict()
-            else:
-                params['receipt_id'] = self.receipt_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceIotReceiptDetailQueryModel()
-        if 'receipt_id' in d:
-            o.receipt_id = d['receipt_id']
-        return o
-
-
+@dataclass
+class AlipayCommerceIotReceiptDetailQueryModel(AlipayModel):
+    receipt_id: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceEducateSchoolserviceOfflineModel(object):
-
-    def __init__(self):
-        self._service_id = None
-
-    @property
-    def service_id(self):
-        return self._service_id
-
-    @service_id.setter
-    def service_id(self, value):
-        self._service_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.service_id:
-            if hasattr(self.service_id, 'to_alipay_dict'):
-                params['service_id'] = self.service_id.to_alipay_dict()
-            else:
-                params['service_id'] = self.service_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceEducateSchoolserviceOfflineModel()
-        if 'service_id' in d:
-            o.service_id = d['service_id']
-        return o
-
-
+@dataclass
+class AlipayCommerceEducateSchoolserviceOfflineModel(AlipayModel):
+    service_id: Optional[str] = None

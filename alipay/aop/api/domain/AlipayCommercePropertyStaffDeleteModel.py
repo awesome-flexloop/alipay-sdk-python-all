@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommercePropertyStaffDeleteModel(object):
-
-    def __init__(self):
-        self._staff_id = None
-
-    @property
-    def staff_id(self):
-        return self._staff_id
-
-    @staff_id.setter
-    def staff_id(self, value):
-        self._staff_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.staff_id:
-            if hasattr(self.staff_id, 'to_alipay_dict'):
-                params['staff_id'] = self.staff_id.to_alipay_dict()
-            else:
-                params['staff_id'] = self.staff_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommercePropertyStaffDeleteModel()
-        if 'staff_id' in d:
-            o.staff_id = d['staff_id']
-        return o
-
-
+@dataclass
+class AlipayCommercePropertyStaffDeleteModel(AlipayModel):
+    staff_id: Optional[str] = None

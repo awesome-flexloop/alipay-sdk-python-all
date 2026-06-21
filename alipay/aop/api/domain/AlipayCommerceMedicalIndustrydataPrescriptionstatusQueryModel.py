@@ -1,70 +1,12 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceMedicalIndustrydataPrescriptionstatusQueryModel(object):
-
-    def __init__(self):
-        self._ext_prescription_code = None
-        self._inquiry_id = None
-        self._platform_code = None
-
-    @property
-    def ext_prescription_code(self):
-        return self._ext_prescription_code
-
-    @ext_prescription_code.setter
-    def ext_prescription_code(self, value):
-        self._ext_prescription_code = value
-    @property
-    def inquiry_id(self):
-        return self._inquiry_id
-
-    @inquiry_id.setter
-    def inquiry_id(self, value):
-        self._inquiry_id = value
-    @property
-    def platform_code(self):
-        return self._platform_code
-
-    @platform_code.setter
-    def platform_code(self, value):
-        self._platform_code = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.ext_prescription_code:
-            if hasattr(self.ext_prescription_code, 'to_alipay_dict'):
-                params['ext_prescription_code'] = self.ext_prescription_code.to_alipay_dict()
-            else:
-                params['ext_prescription_code'] = self.ext_prescription_code
-        if self.inquiry_id:
-            if hasattr(self.inquiry_id, 'to_alipay_dict'):
-                params['inquiry_id'] = self.inquiry_id.to_alipay_dict()
-            else:
-                params['inquiry_id'] = self.inquiry_id
-        if self.platform_code:
-            if hasattr(self.platform_code, 'to_alipay_dict'):
-                params['platform_code'] = self.platform_code.to_alipay_dict()
-            else:
-                params['platform_code'] = self.platform_code
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceMedicalIndustrydataPrescriptionstatusQueryModel()
-        if 'ext_prescription_code' in d:
-            o.ext_prescription_code = d['ext_prescription_code']
-        if 'inquiry_id' in d:
-            o.inquiry_id = d['inquiry_id']
-        if 'platform_code' in d:
-            o.platform_code = d['platform_code']
-        return o
-
-
+@dataclass
+class AlipayCommerceMedicalIndustrydataPrescriptionstatusQueryModel(AlipayModel):
+    ext_prescription_code: Optional[str] = None
+    inquiry_id: Optional[str] = None
+    platform_code: Optional[str] = None

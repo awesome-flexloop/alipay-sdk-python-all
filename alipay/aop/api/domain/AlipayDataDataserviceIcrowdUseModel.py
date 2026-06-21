@@ -1,44 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.IcrowdUseParam import IcrowdUseParam
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayDataDataserviceIcrowdUseModel(object):
-
-    def __init__(self):
-        self._icrowd_use_param = None
-
-    @property
-    def icrowd_use_param(self):
-        return self._icrowd_use_param
-
-    @icrowd_use_param.setter
-    def icrowd_use_param(self, value):
-        if isinstance(value, IcrowdUseParam):
-            self._icrowd_use_param = value
-        else:
-            self._icrowd_use_param = IcrowdUseParam.from_alipay_dict(value)
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.icrowd_use_param:
-            if hasattr(self.icrowd_use_param, 'to_alipay_dict'):
-                params['icrowd_use_param'] = self.icrowd_use_param.to_alipay_dict()
-            else:
-                params['icrowd_use_param'] = self.icrowd_use_param
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayDataDataserviceIcrowdUseModel()
-        if 'icrowd_use_param' in d:
-            o.icrowd_use_param = d['icrowd_use_param']
-        return o
-
-
+@dataclass
+class AlipayDataDataserviceIcrowdUseModel(AlipayModel):
+    icrowd_use_param: Optional[IcrowdUseParam] = None

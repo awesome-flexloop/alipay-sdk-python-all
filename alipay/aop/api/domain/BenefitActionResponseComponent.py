@@ -1,44 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.BenefitActionContent import BenefitActionContent
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class BenefitActionResponseComponent(object):
-
-    def __init__(self):
-        self._content = None
-
-    @property
-    def content(self):
-        return self._content
-
-    @content.setter
-    def content(self, value):
-        if isinstance(value, BenefitActionContent):
-            self._content = value
-        else:
-            self._content = BenefitActionContent.from_alipay_dict(value)
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.content:
-            if hasattr(self.content, 'to_alipay_dict'):
-                params['content'] = self.content.to_alipay_dict()
-            else:
-                params['content'] = self.content
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = BenefitActionResponseComponent()
-        if 'content' in d:
-            o.content = d['content']
-        return o
-
-
+@dataclass
+class BenefitActionResponseComponent(AlipayModel):
+    content: Optional[BenefitActionContent] = None

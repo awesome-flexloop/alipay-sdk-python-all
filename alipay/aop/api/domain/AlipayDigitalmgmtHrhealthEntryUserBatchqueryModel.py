@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayDigitalmgmtHrhealthEntryUserBatchqueryModel(object):
-
-    def __init__(self):
-        self._data_key = None
-
-    @property
-    def data_key(self):
-        return self._data_key
-
-    @data_key.setter
-    def data_key(self, value):
-        self._data_key = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.data_key:
-            if hasattr(self.data_key, 'to_alipay_dict'):
-                params['data_key'] = self.data_key.to_alipay_dict()
-            else:
-                params['data_key'] = self.data_key
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayDigitalmgmtHrhealthEntryUserBatchqueryModel()
-        if 'data_key' in d:
-            o.data_key = d['data_key']
-        return o
-
-
+@dataclass
+class AlipayDigitalmgmtHrhealthEntryUserBatchqueryModel(AlipayModel):
+    data_key: Optional[str] = None

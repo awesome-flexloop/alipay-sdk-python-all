@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class VoucherPackageModeInfo(object):
-
-    def __init__(self):
-        self._voucher_package_id = None
-
-    @property
-    def voucher_package_id(self):
-        return self._voucher_package_id
-
-    @voucher_package_id.setter
-    def voucher_package_id(self, value):
-        self._voucher_package_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.voucher_package_id:
-            if hasattr(self.voucher_package_id, 'to_alipay_dict'):
-                params['voucher_package_id'] = self.voucher_package_id.to_alipay_dict()
-            else:
-                params['voucher_package_id'] = self.voucher_package_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = VoucherPackageModeInfo()
-        if 'voucher_package_id' in d:
-            o.voucher_package_id = d['voucher_package_id']
-        return o
-
-
+@dataclass
+class VoucherPackageModeInfo(AlipayModel):
+    voucher_package_id: Optional[str] = None

@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class PriceInformation(object):
-
-    def __init__(self):
-        self._amount = None
-        self._type = None
-
-    @property
-    def amount(self):
-        return self._amount
-
-    @amount.setter
-    def amount(self, value):
-        self._amount = value
-    @property
-    def type(self):
-        return self._type
-
-    @type.setter
-    def type(self, value):
-        self._type = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.amount:
-            if hasattr(self.amount, 'to_alipay_dict'):
-                params['amount'] = self.amount.to_alipay_dict()
-            else:
-                params['amount'] = self.amount
-        if self.type:
-            if hasattr(self.type, 'to_alipay_dict'):
-                params['type'] = self.type.to_alipay_dict()
-            else:
-                params['type'] = self.type
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = PriceInformation()
-        if 'amount' in d:
-            o.amount = d['amount']
-        if 'type' in d:
-            o.type = d['type']
-        return o
-
-
+@dataclass
+class PriceInformation(AlipayModel):
+    amount: Optional[str] = None
+    type: Optional[str] = None

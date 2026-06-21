@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class XwbTestData(object):
-
-    def __init__(self):
-        self._s = None
-
-    @property
-    def s(self):
-        return self._s
-
-    @s.setter
-    def s(self, value):
-        self._s = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.s:
-            if hasattr(self.s, 'to_alipay_dict'):
-                params['s'] = self.s.to_alipay_dict()
-            else:
-                params['s'] = self.s
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = XwbTestData()
-        if 's' in d:
-            o.s = d['s']
-        return o
-
-
+@dataclass
+class XwbTestData(AlipayModel):
+    s: Optional[str] = None

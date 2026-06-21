@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceMedicalDoctoragentCreateModel(object):
-
-    def __init__(self):
-        self._doctor_id = None
-
-    @property
-    def doctor_id(self):
-        return self._doctor_id
-
-    @doctor_id.setter
-    def doctor_id(self, value):
-        self._doctor_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.doctor_id:
-            if hasattr(self.doctor_id, 'to_alipay_dict'):
-                params['doctor_id'] = self.doctor_id.to_alipay_dict()
-            else:
-                params['doctor_id'] = self.doctor_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceMedicalDoctoragentCreateModel()
-        if 'doctor_id' in d:
-            o.doctor_id = d['doctor_id']
-        return o
-
-
+@dataclass
+class AlipayCommerceMedicalDoctoragentCreateModel(AlipayModel):
+    doctor_id: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayEbppEbppConfirmpayurlTestQueryModel(object):
-
-    def __init__(self):
-        self._tess = None
-
-    @property
-    def tess(self):
-        return self._tess
-
-    @tess.setter
-    def tess(self, value):
-        self._tess = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.tess:
-            if hasattr(self.tess, 'to_alipay_dict'):
-                params['tess'] = self.tess.to_alipay_dict()
-            else:
-                params['tess'] = self.tess
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayEbppEbppConfirmpayurlTestQueryModel()
-        if 'tess' in d:
-            o.tess = d['tess']
-        return o
-
-
+@dataclass
+class AlipayEbppEbppConfirmpayurlTestQueryModel(AlipayModel):
+    tess: Optional[str] = None

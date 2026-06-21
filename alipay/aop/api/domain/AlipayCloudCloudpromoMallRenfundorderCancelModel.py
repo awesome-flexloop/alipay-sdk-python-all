@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCloudCloudpromoMallRenfundorderCancelModel(object):
-
-    def __init__(self):
-        self._dispute_id = None
-
-    @property
-    def dispute_id(self):
-        return self._dispute_id
-
-    @dispute_id.setter
-    def dispute_id(self, value):
-        self._dispute_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.dispute_id:
-            if hasattr(self.dispute_id, 'to_alipay_dict'):
-                params['dispute_id'] = self.dispute_id.to_alipay_dict()
-            else:
-                params['dispute_id'] = self.dispute_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCloudCloudpromoMallRenfundorderCancelModel()
-        if 'dispute_id' in d:
-            o.dispute_id = d['dispute_id']
-        return o
-
-
+@dataclass
+class AlipayCloudCloudpromoMallRenfundorderCancelModel(AlipayModel):
+    dispute_id: Optional[str] = None

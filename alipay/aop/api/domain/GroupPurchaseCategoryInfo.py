@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class GroupPurchaseCategoryInfo(object):
-
-    def __init__(self):
-        self._category_code = None
-
-    @property
-    def category_code(self):
-        return self._category_code
-
-    @category_code.setter
-    def category_code(self, value):
-        self._category_code = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.category_code:
-            if hasattr(self.category_code, 'to_alipay_dict'):
-                params['category_code'] = self.category_code.to_alipay_dict()
-            else:
-                params['category_code'] = self.category_code
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = GroupPurchaseCategoryInfo()
-        if 'category_code' in d:
-            o.category_code = d['category_code']
-        return o
-
-
+@dataclass
+class GroupPurchaseCategoryInfo(AlipayModel):
+    category_code: Optional[str] = None

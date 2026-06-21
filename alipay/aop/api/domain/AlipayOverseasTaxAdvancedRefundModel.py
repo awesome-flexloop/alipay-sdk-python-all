@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOverseasTaxAdvancedRefundModel(object):
-
-    def __init__(self):
-        self._tax_refund_no = None
-
-    @property
-    def tax_refund_no(self):
-        return self._tax_refund_no
-
-    @tax_refund_no.setter
-    def tax_refund_no(self, value):
-        self._tax_refund_no = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.tax_refund_no:
-            if hasattr(self.tax_refund_no, 'to_alipay_dict'):
-                params['tax_refund_no'] = self.tax_refund_no.to_alipay_dict()
-            else:
-                params['tax_refund_no'] = self.tax_refund_no
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOverseasTaxAdvancedRefundModel()
-        if 'tax_refund_no' in d:
-            o.tax_refund_no = d['tax_refund_no']
-        return o
-
-
+@dataclass
+class AlipayOverseasTaxAdvancedRefundModel(AlipayModel):
+    tax_refund_no: Optional[str] = None

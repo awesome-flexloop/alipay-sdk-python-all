@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenAppDedfDdQueryModel(object):
-
-    def __init__(self):
-        self._zyde = None
-
-    @property
-    def zyde(self):
-        return self._zyde
-
-    @zyde.setter
-    def zyde(self, value):
-        self._zyde = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.zyde:
-            if hasattr(self.zyde, 'to_alipay_dict'):
-                params['zyde'] = self.zyde.to_alipay_dict()
-            else:
-                params['zyde'] = self.zyde
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenAppDedfDdQueryModel()
-        if 'zyde' in d:
-            o.zyde = d['zyde']
-        return o
-
-
+@dataclass
+class AlipayOpenAppDedfDdQueryModel(AlipayModel):
+    zyde: Optional[str] = None

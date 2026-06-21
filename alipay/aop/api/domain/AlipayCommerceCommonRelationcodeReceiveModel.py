@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceCommonRelationcodeReceiveModel(object):
-
-    def __init__(self):
-        self._url = None
-
-    @property
-    def url(self):
-        return self._url
-
-    @url.setter
-    def url(self, value):
-        self._url = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.url:
-            if hasattr(self.url, 'to_alipay_dict'):
-                params['url'] = self.url.to_alipay_dict()
-            else:
-                params['url'] = self.url
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceCommonRelationcodeReceiveModel()
-        if 'url' in d:
-            o.url = d['url']
-        return o
-
-
+@dataclass
+class AlipayCommerceCommonRelationcodeReceiveModel(AlipayModel):
+    url: Optional[str] = None

@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class GroupJoinRuleVO(object):
-
-    def __init__(self):
-        self._rule_id = None
-        self._rule_type = None
-
-    @property
-    def rule_id(self):
-        return self._rule_id
-
-    @rule_id.setter
-    def rule_id(self, value):
-        self._rule_id = value
-    @property
-    def rule_type(self):
-        return self._rule_type
-
-    @rule_type.setter
-    def rule_type(self, value):
-        self._rule_type = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.rule_id:
-            if hasattr(self.rule_id, 'to_alipay_dict'):
-                params['rule_id'] = self.rule_id.to_alipay_dict()
-            else:
-                params['rule_id'] = self.rule_id
-        if self.rule_type:
-            if hasattr(self.rule_type, 'to_alipay_dict'):
-                params['rule_type'] = self.rule_type.to_alipay_dict()
-            else:
-                params['rule_type'] = self.rule_type
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = GroupJoinRuleVO()
-        if 'rule_id' in d:
-            o.rule_id = d['rule_id']
-        if 'rule_type' in d:
-            o.rule_type = d['rule_type']
-        return o
-
-
+@dataclass
+class GroupJoinRuleVO(AlipayModel):
+    rule_id: Optional[str] = None
+    rule_type: Optional[str] = None

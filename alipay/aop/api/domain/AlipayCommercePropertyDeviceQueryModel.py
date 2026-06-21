@@ -1,70 +1,12 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommercePropertyDeviceQueryModel(object):
-
-    def __init__(self):
-        self._device_name = None
-        self._page_no = None
-        self._page_size = None
-
-    @property
-    def device_name(self):
-        return self._device_name
-
-    @device_name.setter
-    def device_name(self, value):
-        self._device_name = value
-    @property
-    def page_no(self):
-        return self._page_no
-
-    @page_no.setter
-    def page_no(self, value):
-        self._page_no = value
-    @property
-    def page_size(self):
-        return self._page_size
-
-    @page_size.setter
-    def page_size(self, value):
-        self._page_size = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.device_name:
-            if hasattr(self.device_name, 'to_alipay_dict'):
-                params['device_name'] = self.device_name.to_alipay_dict()
-            else:
-                params['device_name'] = self.device_name
-        if self.page_no:
-            if hasattr(self.page_no, 'to_alipay_dict'):
-                params['page_no'] = self.page_no.to_alipay_dict()
-            else:
-                params['page_no'] = self.page_no
-        if self.page_size:
-            if hasattr(self.page_size, 'to_alipay_dict'):
-                params['page_size'] = self.page_size.to_alipay_dict()
-            else:
-                params['page_size'] = self.page_size
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommercePropertyDeviceQueryModel()
-        if 'device_name' in d:
-            o.device_name = d['device_name']
-        if 'page_no' in d:
-            o.page_no = d['page_no']
-        if 'page_size' in d:
-            o.page_size = d['page_size']
-        return o
-
-
+@dataclass
+class AlipayCommercePropertyDeviceQueryModel(AlipayModel):
+    device_name: Optional[str] = None
+    page_no: Optional[str] = None
+    page_size: Optional[str] = None

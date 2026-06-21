@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenAppYiyiyiwuQueryModel(object):
-
-    def __init__(self):
-        self._rucan = None
-
-    @property
-    def rucan(self):
-        return self._rucan
-
-    @rucan.setter
-    def rucan(self, value):
-        self._rucan = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.rucan:
-            if hasattr(self.rucan, 'to_alipay_dict'):
-                params['rucan'] = self.rucan.to_alipay_dict()
-            else:
-                params['rucan'] = self.rucan
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenAppYiyiyiwuQueryModel()
-        if 'rucan' in d:
-            o.rucan = d['rucan']
-        return o
-
-
+@dataclass
+class AlipayOpenAppYiyiyiwuQueryModel(AlipayModel):
+    rucan: Optional[str] = None

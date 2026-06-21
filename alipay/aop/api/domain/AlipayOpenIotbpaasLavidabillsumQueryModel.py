@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenIotbpaasLavidabillsumQueryModel(object):
-
-    def __init__(self):
-        self._query_date = None
-
-    @property
-    def query_date(self):
-        return self._query_date
-
-    @query_date.setter
-    def query_date(self, value):
-        self._query_date = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.query_date:
-            if hasattr(self.query_date, 'to_alipay_dict'):
-                params['query_date'] = self.query_date.to_alipay_dict()
-            else:
-                params['query_date'] = self.query_date
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenIotbpaasLavidabillsumQueryModel()
-        if 'query_date' in d:
-            o.query_date = d['query_date']
-        return o
-
-
+@dataclass
+class AlipayOpenIotbpaasLavidabillsumQueryModel(AlipayModel):
+    query_date: Optional[str] = None

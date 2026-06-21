@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class InteOpShopInfoVO(object):
-
-    def __init__(self):
-        self._shop_id = None
-
-    @property
-    def shop_id(self):
-        return self._shop_id
-
-    @shop_id.setter
-    def shop_id(self, value):
-        self._shop_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.shop_id:
-            if hasattr(self.shop_id, 'to_alipay_dict'):
-                params['shop_id'] = self.shop_id.to_alipay_dict()
-            else:
-                params['shop_id'] = self.shop_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = InteOpShopInfoVO()
-        if 'shop_id' in d:
-            o.shop_id = d['shop_id']
-        return o
-
-
+@dataclass
+class InteOpShopInfoVO(AlipayModel):
+    shop_id: Optional[str] = None

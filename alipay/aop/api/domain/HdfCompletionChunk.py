@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class HdfCompletionChunk(object):
-
-    def __init__(self):
-        self._payload = None
-        self._type = None
-
-    @property
-    def payload(self):
-        return self._payload
-
-    @payload.setter
-    def payload(self, value):
-        self._payload = value
-    @property
-    def type(self):
-        return self._type
-
-    @type.setter
-    def type(self, value):
-        self._type = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.payload:
-            if hasattr(self.payload, 'to_alipay_dict'):
-                params['payload'] = self.payload.to_alipay_dict()
-            else:
-                params['payload'] = self.payload
-        if self.type:
-            if hasattr(self.type, 'to_alipay_dict'):
-                params['type'] = self.type.to_alipay_dict()
-            else:
-                params['type'] = self.type
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = HdfCompletionChunk()
-        if 'payload' in d:
-            o.payload = d['payload']
-        if 'type' in d:
-            o.type = d['type']
-        return o
-
-
+@dataclass
+class HdfCompletionChunk(AlipayModel):
+    payload: Optional[str] = None
+    type: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class PromoItemExtInfo(object):
-
-    def __init__(self):
-        self._out_single_subsidy = None
-
-    @property
-    def out_single_subsidy(self):
-        return self._out_single_subsidy
-
-    @out_single_subsidy.setter
-    def out_single_subsidy(self, value):
-        self._out_single_subsidy = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.out_single_subsidy:
-            if hasattr(self.out_single_subsidy, 'to_alipay_dict'):
-                params['out_single_subsidy'] = self.out_single_subsidy.to_alipay_dict()
-            else:
-                params['out_single_subsidy'] = self.out_single_subsidy
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = PromoItemExtInfo()
-        if 'out_single_subsidy' in d:
-            o.out_single_subsidy = d['out_single_subsidy']
-        return o
-
-
+@dataclass
+class PromoItemExtInfo(AlipayModel):
+    out_single_subsidy: Optional[str] = None

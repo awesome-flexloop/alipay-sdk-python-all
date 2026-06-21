@@ -1,70 +1,12 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class RecomPlan(object):
-
-    def __init__(self):
-        self._key = None
-        self._name = None
-        self._value = None
-
-    @property
-    def key(self):
-        return self._key
-
-    @key.setter
-    def key(self, value):
-        self._key = value
-    @property
-    def name(self):
-        return self._name
-
-    @name.setter
-    def name(self, value):
-        self._name = value
-    @property
-    def value(self):
-        return self._value
-
-    @value.setter
-    def value(self, value):
-        self._value = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.key:
-            if hasattr(self.key, 'to_alipay_dict'):
-                params['key'] = self.key.to_alipay_dict()
-            else:
-                params['key'] = self.key
-        if self.name:
-            if hasattr(self.name, 'to_alipay_dict'):
-                params['name'] = self.name.to_alipay_dict()
-            else:
-                params['name'] = self.name
-        if self.value:
-            if hasattr(self.value, 'to_alipay_dict'):
-                params['value'] = self.value.to_alipay_dict()
-            else:
-                params['value'] = self.value
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = RecomPlan()
-        if 'key' in d:
-            o.key = d['key']
-        if 'name' in d:
-            o.name = d['name']
-        if 'value' in d:
-            o.value = d['value']
-        return o
-
-
+@dataclass
+class RecomPlan(AlipayModel):
+    key: Optional[str] = None
+    name: Optional[str] = None
+    value: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenOperationSsffDeeQueryModel(object):
-
-    def __init__(self):
-        self._df = None
-
-    @property
-    def df(self):
-        return self._df
-
-    @df.setter
-    def df(self, value):
-        self._df = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.df:
-            if hasattr(self.df, 'to_alipay_dict'):
-                params['df'] = self.df.to_alipay_dict()
-            else:
-                params['df'] = self.df
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenOperationSsffDeeQueryModel()
-        if 'df' in d:
-            o.df = d['df']
-        return o
-
-
+@dataclass
+class AlipayOpenOperationSsffDeeQueryModel(AlipayModel):
+    df: Optional[str] = None

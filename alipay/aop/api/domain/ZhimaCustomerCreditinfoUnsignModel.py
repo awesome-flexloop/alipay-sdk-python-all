@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class ZhimaCustomerCreditinfoUnsignModel(object):
-
-    def __init__(self):
-        self._out_agreement_no = None
-
-    @property
-    def out_agreement_no(self):
-        return self._out_agreement_no
-
-    @out_agreement_no.setter
-    def out_agreement_no(self, value):
-        self._out_agreement_no = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.out_agreement_no:
-            if hasattr(self.out_agreement_no, 'to_alipay_dict'):
-                params['out_agreement_no'] = self.out_agreement_no.to_alipay_dict()
-            else:
-                params['out_agreement_no'] = self.out_agreement_no
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = ZhimaCustomerCreditinfoUnsignModel()
-        if 'out_agreement_no' in d:
-            o.out_agreement_no = d['out_agreement_no']
-        return o
-
-
+@dataclass
+class ZhimaCustomerCreditinfoUnsignModel(AlipayModel):
+    out_agreement_no: Optional[str] = None

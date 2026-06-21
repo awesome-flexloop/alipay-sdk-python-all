@@ -1,44 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.IntentQueryRequest import IntentQueryRequest
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayIserviceIotIntentQueryModel(object):
-
-    def __init__(self):
-        self._iot_request = None
-
-    @property
-    def iot_request(self):
-        return self._iot_request
-
-    @iot_request.setter
-    def iot_request(self, value):
-        if isinstance(value, IntentQueryRequest):
-            self._iot_request = value
-        else:
-            self._iot_request = IntentQueryRequest.from_alipay_dict(value)
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.iot_request:
-            if hasattr(self.iot_request, 'to_alipay_dict'):
-                params['iot_request'] = self.iot_request.to_alipay_dict()
-            else:
-                params['iot_request'] = self.iot_request
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayIserviceIotIntentQueryModel()
-        if 'iot_request' in d:
-            o.iot_request = d['iot_request']
-        return o
-
-
+@dataclass
+class AlipayIserviceIotIntentQueryModel(AlipayModel):
+    iot_request: Optional[IntentQueryRequest] = None

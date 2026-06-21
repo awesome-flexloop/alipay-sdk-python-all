@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayIserviceIsresourceUrquerybyuidQueryModel(object):
-
-    def __init__(self):
-        self._alipay_uid = None
-
-    @property
-    def alipay_uid(self):
-        return self._alipay_uid
-
-    @alipay_uid.setter
-    def alipay_uid(self, value):
-        self._alipay_uid = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.alipay_uid:
-            if hasattr(self.alipay_uid, 'to_alipay_dict'):
-                params['alipay_uid'] = self.alipay_uid.to_alipay_dict()
-            else:
-                params['alipay_uid'] = self.alipay_uid
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayIserviceIsresourceUrquerybyuidQueryModel()
-        if 'alipay_uid' in d:
-            o.alipay_uid = d['alipay_uid']
-        return o
-
-
+@dataclass
+class AlipayIserviceIsresourceUrquerybyuidQueryModel(AlipayModel):
+    alipay_uid: Optional[str] = None

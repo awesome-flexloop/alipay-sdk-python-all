@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenMiniShopActivityCancelModel(object):
-
-    def __init__(self):
-        self._out_biz_id = None
-
-    @property
-    def out_biz_id(self):
-        return self._out_biz_id
-
-    @out_biz_id.setter
-    def out_biz_id(self, value):
-        self._out_biz_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.out_biz_id:
-            if hasattr(self.out_biz_id, 'to_alipay_dict'):
-                params['out_biz_id'] = self.out_biz_id.to_alipay_dict()
-            else:
-                params['out_biz_id'] = self.out_biz_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenMiniShopActivityCancelModel()
-        if 'out_biz_id' in d:
-            o.out_biz_id = d['out_biz_id']
-        return o
-
-
+@dataclass
+class AlipayOpenMiniShopActivityCancelModel(AlipayModel):
+    out_biz_id: Optional[str] = None

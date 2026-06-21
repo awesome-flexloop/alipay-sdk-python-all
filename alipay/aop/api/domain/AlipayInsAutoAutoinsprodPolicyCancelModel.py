@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayInsAutoAutoinsprodPolicyCancelModel(object):
-
-    def __init__(self):
-        self._trade_biz_id = None
-
-    @property
-    def trade_biz_id(self):
-        return self._trade_biz_id
-
-    @trade_biz_id.setter
-    def trade_biz_id(self, value):
-        self._trade_biz_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.trade_biz_id:
-            if hasattr(self.trade_biz_id, 'to_alipay_dict'):
-                params['trade_biz_id'] = self.trade_biz_id.to_alipay_dict()
-            else:
-                params['trade_biz_id'] = self.trade_biz_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayInsAutoAutoinsprodPolicyCancelModel()
-        if 'trade_biz_id' in d:
-            o.trade_biz_id = d['trade_biz_id']
-        return o
-
-
+@dataclass
+class AlipayInsAutoAutoinsprodPolicyCancelModel(AlipayModel):
+    trade_biz_id: Optional[str] = None

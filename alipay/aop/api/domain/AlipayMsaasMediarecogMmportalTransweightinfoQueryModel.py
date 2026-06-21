@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayMsaasMediarecogMmportalTransweightinfoQueryModel(object):
-
-    def __init__(self):
-        self._transaction_id = None
-
-    @property
-    def transaction_id(self):
-        return self._transaction_id
-
-    @transaction_id.setter
-    def transaction_id(self, value):
-        self._transaction_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.transaction_id:
-            if hasattr(self.transaction_id, 'to_alipay_dict'):
-                params['transaction_id'] = self.transaction_id.to_alipay_dict()
-            else:
-                params['transaction_id'] = self.transaction_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayMsaasMediarecogMmportalTransweightinfoQueryModel()
-        if 'transaction_id' in d:
-            o.transaction_id = d['transaction_id']
-        return o
-
-
+@dataclass
+class AlipayMsaasMediarecogMmportalTransweightinfoQueryModel(AlipayModel):
+    transaction_id: Optional[str] = None

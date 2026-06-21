@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayDataMdaMiniappofflineQueryModel(object):
-
-    def __init__(self):
-        self._use_pass = None
-
-    @property
-    def use_pass(self):
-        return self._use_pass
-
-    @use_pass.setter
-    def use_pass(self, value):
-        self._use_pass = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.use_pass:
-            if hasattr(self.use_pass, 'to_alipay_dict'):
-                params['use_pass'] = self.use_pass.to_alipay_dict()
-            else:
-                params['use_pass'] = self.use_pass
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayDataMdaMiniappofflineQueryModel()
-        if 'use_pass' in d:
-            o.use_pass = d['use_pass']
-        return o
-
-
+@dataclass
+class AlipayDataMdaMiniappofflineQueryModel(AlipayModel):
+    use_pass: Optional[str] = None

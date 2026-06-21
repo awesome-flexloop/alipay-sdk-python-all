@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class ServiceExtInfo(object):
-
-    def __init__(self):
-        self._promo_text = None
-
-    @property
-    def promo_text(self):
-        return self._promo_text
-
-    @promo_text.setter
-    def promo_text(self, value):
-        self._promo_text = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.promo_text:
-            if hasattr(self.promo_text, 'to_alipay_dict'):
-                params['promo_text'] = self.promo_text.to_alipay_dict()
-            else:
-                params['promo_text'] = self.promo_text
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = ServiceExtInfo()
-        if 'promo_text' in d:
-            o.promo_text = d['promo_text']
-        return o
-
-
+@dataclass
+class ServiceExtInfo(AlipayModel):
+    promo_text: Optional[str] = None

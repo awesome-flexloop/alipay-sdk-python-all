@@ -1,44 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.MemberCardSetModifyRequest import MemberCardSetModifyRequest
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AntMerchantExpandMembercardConfigConsultModel(object):
-
-    def __init__(self):
-        self._member_card_set_modify_request = None
-
-    @property
-    def member_card_set_modify_request(self):
-        return self._member_card_set_modify_request
-
-    @member_card_set_modify_request.setter
-    def member_card_set_modify_request(self, value):
-        if isinstance(value, MemberCardSetModifyRequest):
-            self._member_card_set_modify_request = value
-        else:
-            self._member_card_set_modify_request = MemberCardSetModifyRequest.from_alipay_dict(value)
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.member_card_set_modify_request:
-            if hasattr(self.member_card_set_modify_request, 'to_alipay_dict'):
-                params['member_card_set_modify_request'] = self.member_card_set_modify_request.to_alipay_dict()
-            else:
-                params['member_card_set_modify_request'] = self.member_card_set_modify_request
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AntMerchantExpandMembercardConfigConsultModel()
-        if 'member_card_set_modify_request' in d:
-            o.member_card_set_modify_request = d['member_card_set_modify_request']
-        return o
-
-
+@dataclass
+class AntMerchantExpandMembercardConfigConsultModel(AlipayModel):
+    member_card_set_modify_request: Optional[MemberCardSetModifyRequest] = None

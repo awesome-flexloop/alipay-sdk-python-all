@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayBossFncAggregationDetailQueryModel(object):
-
-    def __init__(self):
-        self._po_no = None
-
-    @property
-    def po_no(self):
-        return self._po_no
-
-    @po_no.setter
-    def po_no(self, value):
-        self._po_no = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.po_no:
-            if hasattr(self.po_no, 'to_alipay_dict'):
-                params['po_no'] = self.po_no.to_alipay_dict()
-            else:
-                params['po_no'] = self.po_no
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayBossFncAggregationDetailQueryModel()
-        if 'po_no' in d:
-            o.po_no = d['po_no']
-        return o
-
-
+@dataclass
+class AlipayBossFncAggregationDetailQueryModel(AlipayModel):
+    po_no: Optional[str] = None

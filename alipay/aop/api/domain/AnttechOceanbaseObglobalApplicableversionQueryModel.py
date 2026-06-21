@@ -1,44 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.ObArtifactVersionQueryRequest import ObArtifactVersionQueryRequest
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AnttechOceanbaseObglobalApplicableversionQueryModel(object):
-
-    def __init__(self):
-        self._query_applicable_version_request = None
-
-    @property
-    def query_applicable_version_request(self):
-        return self._query_applicable_version_request
-
-    @query_applicable_version_request.setter
-    def query_applicable_version_request(self, value):
-        if isinstance(value, ObArtifactVersionQueryRequest):
-            self._query_applicable_version_request = value
-        else:
-            self._query_applicable_version_request = ObArtifactVersionQueryRequest.from_alipay_dict(value)
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.query_applicable_version_request:
-            if hasattr(self.query_applicable_version_request, 'to_alipay_dict'):
-                params['query_applicable_version_request'] = self.query_applicable_version_request.to_alipay_dict()
-            else:
-                params['query_applicable_version_request'] = self.query_applicable_version_request
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AnttechOceanbaseObglobalApplicableversionQueryModel()
-        if 'query_applicable_version_request' in d:
-            o.query_applicable_version_request = d['query_applicable_version_request']
-        return o
-
-
+@dataclass
+class AnttechOceanbaseObglobalApplicableversionQueryModel(AlipayModel):
+    query_applicable_version_request: Optional[ObArtifactVersionQueryRequest] = None

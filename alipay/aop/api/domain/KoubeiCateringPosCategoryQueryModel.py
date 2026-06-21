@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class KoubeiCateringPosCategoryQueryModel(object):
-
-    def __init__(self):
-        self._cate_id = None
-
-    @property
-    def cate_id(self):
-        return self._cate_id
-
-    @cate_id.setter
-    def cate_id(self, value):
-        self._cate_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.cate_id:
-            if hasattr(self.cate_id, 'to_alipay_dict'):
-                params['cate_id'] = self.cate_id.to_alipay_dict()
-            else:
-                params['cate_id'] = self.cate_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = KoubeiCateringPosCategoryQueryModel()
-        if 'cate_id' in d:
-            o.cate_id = d['cate_id']
-        return o
-
-
+@dataclass
+class KoubeiCateringPosCategoryQueryModel(AlipayModel):
+    cate_id: Optional[str] = None

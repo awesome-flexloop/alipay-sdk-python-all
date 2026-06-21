@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class EpIndustryModel(object):
-
-    def __init__(self):
-        self._industry_desc = None
-
-    @property
-    def industry_desc(self):
-        return self._industry_desc
-
-    @industry_desc.setter
-    def industry_desc(self, value):
-        self._industry_desc = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.industry_desc:
-            if hasattr(self.industry_desc, 'to_alipay_dict'):
-                params['industry_desc'] = self.industry_desc.to_alipay_dict()
-            else:
-                params['industry_desc'] = self.industry_desc
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = EpIndustryModel()
-        if 'industry_desc' in d:
-            o.industry_desc = d['industry_desc']
-        return o
-
-
+@dataclass
+class EpIndustryModel(AlipayModel):
+    industry_desc: Optional[str] = None

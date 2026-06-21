@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayPcreditHuabeiPcreditmerchantProductorderidApplyModel(object):
-
-    def __init__(self):
-        self._pid = None
-
-    @property
-    def pid(self):
-        return self._pid
-
-    @pid.setter
-    def pid(self, value):
-        self._pid = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.pid:
-            if hasattr(self.pid, 'to_alipay_dict'):
-                params['pid'] = self.pid.to_alipay_dict()
-            else:
-                params['pid'] = self.pid
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayPcreditHuabeiPcreditmerchantProductorderidApplyModel()
-        if 'pid' in d:
-            o.pid = d['pid']
-        return o
-
-
+@dataclass
+class AlipayPcreditHuabeiPcreditmerchantProductorderidApplyModel(AlipayModel):
+    pid: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayDataDataserviceSchematwentyseventhRainystestQueryModel(object):
-
-    def __init__(self):
-        self._demo_num = None
-
-    @property
-    def demo_num(self):
-        return self._demo_num
-
-    @demo_num.setter
-    def demo_num(self, value):
-        self._demo_num = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.demo_num:
-            if hasattr(self.demo_num, 'to_alipay_dict'):
-                params['demo_num'] = self.demo_num.to_alipay_dict()
-            else:
-                params['demo_num'] = self.demo_num
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayDataDataserviceSchematwentyseventhRainystestQueryModel()
-        if 'demo_num' in d:
-            o.demo_num = d['demo_num']
-        return o
-
-
+@dataclass
+class AlipayDataDataserviceSchematwentyseventhRainystestQueryModel(AlipayModel):
+    demo_num: Optional[str] = None

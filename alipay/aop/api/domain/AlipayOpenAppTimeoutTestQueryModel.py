@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenAppTimeoutTestQueryModel(object):
-
-    def __init__(self):
-        self._time = None
-
-    @property
-    def time(self):
-        return self._time
-
-    @time.setter
-    def time(self, value):
-        self._time = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.time:
-            if hasattr(self.time, 'to_alipay_dict'):
-                params['time'] = self.time.to_alipay_dict()
-            else:
-                params['time'] = self.time
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenAppTimeoutTestQueryModel()
-        if 'time' in d:
-            o.time = d['time']
-        return o
-
-
+@dataclass
+class AlipayOpenAppTimeoutTestQueryModel(AlipayModel):
+    time: Optional[str] = None

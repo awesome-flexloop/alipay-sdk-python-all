@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AllergyHistory(object):
-
-    def __init__(self):
-        self._allergen = None
-
-    @property
-    def allergen(self):
-        return self._allergen
-
-    @allergen.setter
-    def allergen(self, value):
-        self._allergen = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.allergen:
-            if hasattr(self.allergen, 'to_alipay_dict'):
-                params['allergen'] = self.allergen.to_alipay_dict()
-            else:
-                params['allergen'] = self.allergen
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AllergyHistory()
-        if 'allergen' in d:
-            o.allergen = d['allergen']
-        return o
-
-
+@dataclass
+class AllergyHistory(AlipayModel):
+    allergen: Optional[str] = None

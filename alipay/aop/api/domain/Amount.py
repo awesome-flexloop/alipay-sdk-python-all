@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class Amount(object):
-
-    def __init__(self):
-        self._currency = None
-        self._value = None
-
-    @property
-    def currency(self):
-        return self._currency
-
-    @currency.setter
-    def currency(self, value):
-        self._currency = value
-    @property
-    def value(self):
-        return self._value
-
-    @value.setter
-    def value(self, value):
-        self._value = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.currency:
-            if hasattr(self.currency, 'to_alipay_dict'):
-                params['currency'] = self.currency.to_alipay_dict()
-            else:
-                params['currency'] = self.currency
-        if self.value:
-            if hasattr(self.value, 'to_alipay_dict'):
-                params['value'] = self.value.to_alipay_dict()
-            else:
-                params['value'] = self.value
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = Amount()
-        if 'currency' in d:
-            o.currency = d['currency']
-        if 'value' in d:
-            o.value = d['value']
-        return o
-
-
+@dataclass
+class Amount(AlipayModel):
+    currency: Optional[str] = None
+    value: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AntMerchantExpandIndirectTiansuoQueryModel(object):
-
-    def __init__(self):
-        self._business_license_no = None
-
-    @property
-    def business_license_no(self):
-        return self._business_license_no
-
-    @business_license_no.setter
-    def business_license_no(self, value):
-        self._business_license_no = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.business_license_no:
-            if hasattr(self.business_license_no, 'to_alipay_dict'):
-                params['business_license_no'] = self.business_license_no.to_alipay_dict()
-            else:
-                params['business_license_no'] = self.business_license_no
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AntMerchantExpandIndirectTiansuoQueryModel()
-        if 'business_license_no' in d:
-            o.business_license_no = d['business_license_no']
-        return o
-
-
+@dataclass
+class AntMerchantExpandIndirectTiansuoQueryModel(AlipayModel):
+    business_license_no: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayBossProdContractCaVerifyModel(object):
-
-    def __init__(self):
-        self._file_url = None
-
-    @property
-    def file_url(self):
-        return self._file_url
-
-    @file_url.setter
-    def file_url(self, value):
-        self._file_url = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.file_url:
-            if hasattr(self.file_url, 'to_alipay_dict'):
-                params['file_url'] = self.file_url.to_alipay_dict()
-            else:
-                params['file_url'] = self.file_url
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayBossProdContractCaVerifyModel()
-        if 'file_url' in d:
-            o.file_url = d['file_url']
-        return o
-
-
+@dataclass
+class AlipayBossProdContractCaVerifyModel(AlipayModel):
+    file_url: Optional[str] = None

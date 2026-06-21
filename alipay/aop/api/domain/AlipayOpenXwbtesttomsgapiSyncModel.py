@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenXwbtesttomsgapiSyncModel(object):
-
-    def __init__(self):
-        self._xwb = None
-
-    @property
-    def xwb(self):
-        return self._xwb
-
-    @xwb.setter
-    def xwb(self, value):
-        self._xwb = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.xwb:
-            if hasattr(self.xwb, 'to_alipay_dict'):
-                params['xwb'] = self.xwb.to_alipay_dict()
-            else:
-                params['xwb'] = self.xwb
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenXwbtesttomsgapiSyncModel()
-        if 'xwb' in d:
-            o.xwb = d['xwb']
-        return o
-
-
+@dataclass
+class AlipayOpenXwbtesttomsgapiSyncModel(AlipayModel):
+    xwb: Optional[str] = None

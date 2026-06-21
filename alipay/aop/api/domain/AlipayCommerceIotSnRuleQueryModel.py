@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceIotSnRuleQueryModel(object):
-
-    def __init__(self):
-        self._item_id = None
-        self._supplier_id = None
-
-    @property
-    def item_id(self):
-        return self._item_id
-
-    @item_id.setter
-    def item_id(self, value):
-        self._item_id = value
-    @property
-    def supplier_id(self):
-        return self._supplier_id
-
-    @supplier_id.setter
-    def supplier_id(self, value):
-        self._supplier_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.item_id:
-            if hasattr(self.item_id, 'to_alipay_dict'):
-                params['item_id'] = self.item_id.to_alipay_dict()
-            else:
-                params['item_id'] = self.item_id
-        if self.supplier_id:
-            if hasattr(self.supplier_id, 'to_alipay_dict'):
-                params['supplier_id'] = self.supplier_id.to_alipay_dict()
-            else:
-                params['supplier_id'] = self.supplier_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceIotSnRuleQueryModel()
-        if 'item_id' in d:
-            o.item_id = d['item_id']
-        if 'supplier_id' in d:
-            o.supplier_id = d['supplier_id']
-        return o
-
-
+@dataclass
+class AlipayCommerceIotSnRuleQueryModel(AlipayModel):
+    item_id: Optional[str] = None
+    supplier_id: Optional[str] = None

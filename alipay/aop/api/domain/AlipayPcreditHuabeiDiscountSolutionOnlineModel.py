@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayPcreditHuabeiDiscountSolutionOnlineModel(object):
-
-    def __init__(self):
-        self._solution_id = None
-
-    @property
-    def solution_id(self):
-        return self._solution_id
-
-    @solution_id.setter
-    def solution_id(self, value):
-        self._solution_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.solution_id:
-            if hasattr(self.solution_id, 'to_alipay_dict'):
-                params['solution_id'] = self.solution_id.to_alipay_dict()
-            else:
-                params['solution_id'] = self.solution_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayPcreditHuabeiDiscountSolutionOnlineModel()
-        if 'solution_id' in d:
-            o.solution_id = d['solution_id']
-        return o
-
-
+@dataclass
+class AlipayPcreditHuabeiDiscountSolutionOnlineModel(AlipayModel):
+    solution_id: Optional[str] = None

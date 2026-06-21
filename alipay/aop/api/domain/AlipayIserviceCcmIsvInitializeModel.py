@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayIserviceCcmIsvInitializeModel(object):
-
-    def __init__(self):
-        self._isv_pub_key = None
-
-    @property
-    def isv_pub_key(self):
-        return self._isv_pub_key
-
-    @isv_pub_key.setter
-    def isv_pub_key(self, value):
-        self._isv_pub_key = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.isv_pub_key:
-            if hasattr(self.isv_pub_key, 'to_alipay_dict'):
-                params['isv_pub_key'] = self.isv_pub_key.to_alipay_dict()
-            else:
-                params['isv_pub_key'] = self.isv_pub_key
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayIserviceCcmIsvInitializeModel()
-        if 'isv_pub_key' in d:
-            o.isv_pub_key = d['isv_pub_key']
-        return o
-
-
+@dataclass
+class AlipayIserviceCcmIsvInitializeModel(AlipayModel):
+    isv_pub_key: Optional[str] = None

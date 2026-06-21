@@ -1,85 +1,13 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayMarketingToolFengdieMemberCreateModel(object):
-
-    def __init__(self):
-        self._nick = None
-        self._operator = None
-        self._origin_user_id = None
-        self._space_id = None
-
-    @property
-    def nick(self):
-        return self._nick
-
-    @nick.setter
-    def nick(self, value):
-        self._nick = value
-    @property
-    def operator(self):
-        return self._operator
-
-    @operator.setter
-    def operator(self, value):
-        self._operator = value
-    @property
-    def origin_user_id(self):
-        return self._origin_user_id
-
-    @origin_user_id.setter
-    def origin_user_id(self, value):
-        self._origin_user_id = value
-    @property
-    def space_id(self):
-        return self._space_id
-
-    @space_id.setter
-    def space_id(self, value):
-        self._space_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.nick:
-            if hasattr(self.nick, 'to_alipay_dict'):
-                params['nick'] = self.nick.to_alipay_dict()
-            else:
-                params['nick'] = self.nick
-        if self.operator:
-            if hasattr(self.operator, 'to_alipay_dict'):
-                params['operator'] = self.operator.to_alipay_dict()
-            else:
-                params['operator'] = self.operator
-        if self.origin_user_id:
-            if hasattr(self.origin_user_id, 'to_alipay_dict'):
-                params['origin_user_id'] = self.origin_user_id.to_alipay_dict()
-            else:
-                params['origin_user_id'] = self.origin_user_id
-        if self.space_id:
-            if hasattr(self.space_id, 'to_alipay_dict'):
-                params['space_id'] = self.space_id.to_alipay_dict()
-            else:
-                params['space_id'] = self.space_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayMarketingToolFengdieMemberCreateModel()
-        if 'nick' in d:
-            o.nick = d['nick']
-        if 'operator' in d:
-            o.operator = d['operator']
-        if 'origin_user_id' in d:
-            o.origin_user_id = d['origin_user_id']
-        if 'space_id' in d:
-            o.space_id = d['space_id']
-        return o
-
-
+@dataclass
+class AlipayMarketingToolFengdieMemberCreateModel(AlipayModel):
+    nick: Optional[str] = None
+    operator: Optional[str] = None
+    origin_user_id: Optional[str] = None
+    space_id: Optional[str] = None

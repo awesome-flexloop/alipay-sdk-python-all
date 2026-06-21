@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class FengdieSuccessRespModel(object):
-
-    def __init__(self):
-        self._success = None
-
-    @property
-    def success(self):
-        return self._success
-
-    @success.setter
-    def success(self, value):
-        self._success = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.success:
-            if hasattr(self.success, 'to_alipay_dict'):
-                params['success'] = self.success.to_alipay_dict()
-            else:
-                params['success'] = self.success
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = FengdieSuccessRespModel()
-        if 'success' in d:
-            o.success = d['success']
-        return o
-
-
+@dataclass
+class FengdieSuccessRespModel(AlipayModel):
+    success: Optional[str] = None

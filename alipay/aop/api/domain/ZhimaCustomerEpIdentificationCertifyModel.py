@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class ZhimaCustomerEpIdentificationCertifyModel(object):
-
-    def __init__(self):
-        self._biz_no = None
-
-    @property
-    def biz_no(self):
-        return self._biz_no
-
-    @biz_no.setter
-    def biz_no(self, value):
-        self._biz_no = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.biz_no:
-            if hasattr(self.biz_no, 'to_alipay_dict'):
-                params['biz_no'] = self.biz_no.to_alipay_dict()
-            else:
-                params['biz_no'] = self.biz_no
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = ZhimaCustomerEpIdentificationCertifyModel()
-        if 'biz_no' in d:
-            o.biz_no = d['biz_no']
-        return o
-
-
+@dataclass
+class ZhimaCustomerEpIdentificationCertifyModel(AlipayModel):
+    biz_no: Optional[str] = None

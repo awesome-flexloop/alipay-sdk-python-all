@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AnttechNftAssetSkuQueryModel(object):
-
-    def __init__(self):
-        self._nft_id = None
-
-    @property
-    def nft_id(self):
-        return self._nft_id
-
-    @nft_id.setter
-    def nft_id(self, value):
-        self._nft_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.nft_id:
-            if hasattr(self.nft_id, 'to_alipay_dict'):
-                params['nft_id'] = self.nft_id.to_alipay_dict()
-            else:
-                params['nft_id'] = self.nft_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AnttechNftAssetSkuQueryModel()
-        if 'nft_id' in d:
-            o.nft_id = d['nft_id']
-        return o
-
-
+@dataclass
+class AnttechNftAssetSkuQueryModel(AlipayModel):
+    nft_id: Optional[str] = None

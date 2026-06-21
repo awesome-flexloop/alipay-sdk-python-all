@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipaySecurityRiskPolicyRdsQueryModel(object):
-
-    def __init__(self):
-        self._rds_params = None
-
-    @property
-    def rds_params(self):
-        return self._rds_params
-
-    @rds_params.setter
-    def rds_params(self, value):
-        self._rds_params = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.rds_params:
-            if hasattr(self.rds_params, 'to_alipay_dict'):
-                params['rds_params'] = self.rds_params.to_alipay_dict()
-            else:
-                params['rds_params'] = self.rds_params
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipaySecurityRiskPolicyRdsQueryModel()
-        if 'rds_params' in d:
-            o.rds_params = d['rds_params']
-        return o
-
-
+@dataclass
+class AlipaySecurityRiskPolicyRdsQueryModel(AlipayModel):
+    rds_params: Optional[str] = None

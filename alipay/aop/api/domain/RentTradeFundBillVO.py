@@ -1,70 +1,12 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class RentTradeFundBillVO(object):
-
-    def __init__(self):
-        self._amount = None
-        self._fund_channel = None
-        self._real_amount = None
-
-    @property
-    def amount(self):
-        return self._amount
-
-    @amount.setter
-    def amount(self, value):
-        self._amount = value
-    @property
-    def fund_channel(self):
-        return self._fund_channel
-
-    @fund_channel.setter
-    def fund_channel(self, value):
-        self._fund_channel = value
-    @property
-    def real_amount(self):
-        return self._real_amount
-
-    @real_amount.setter
-    def real_amount(self, value):
-        self._real_amount = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.amount:
-            if hasattr(self.amount, 'to_alipay_dict'):
-                params['amount'] = self.amount.to_alipay_dict()
-            else:
-                params['amount'] = self.amount
-        if self.fund_channel:
-            if hasattr(self.fund_channel, 'to_alipay_dict'):
-                params['fund_channel'] = self.fund_channel.to_alipay_dict()
-            else:
-                params['fund_channel'] = self.fund_channel
-        if self.real_amount:
-            if hasattr(self.real_amount, 'to_alipay_dict'):
-                params['real_amount'] = self.real_amount.to_alipay_dict()
-            else:
-                params['real_amount'] = self.real_amount
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = RentTradeFundBillVO()
-        if 'amount' in d:
-            o.amount = d['amount']
-        if 'fund_channel' in d:
-            o.fund_channel = d['fund_channel']
-        if 'real_amount' in d:
-            o.real_amount = d['real_amount']
-        return o
-
-
+@dataclass
+class RentTradeFundBillVO(AlipayModel):
+    amount: Optional[str] = None
+    fund_channel: Optional[str] = None
+    real_amount: Optional[str] = None

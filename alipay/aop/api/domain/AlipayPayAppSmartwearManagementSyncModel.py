@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayPayAppSmartwearManagementSyncModel(object):
-
-    def __init__(self):
-        self._command = None
-        self._payload = None
-
-    @property
-    def command(self):
-        return self._command
-
-    @command.setter
-    def command(self, value):
-        self._command = value
-    @property
-    def payload(self):
-        return self._payload
-
-    @payload.setter
-    def payload(self, value):
-        self._payload = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.command:
-            if hasattr(self.command, 'to_alipay_dict'):
-                params['command'] = self.command.to_alipay_dict()
-            else:
-                params['command'] = self.command
-        if self.payload:
-            if hasattr(self.payload, 'to_alipay_dict'):
-                params['payload'] = self.payload.to_alipay_dict()
-            else:
-                params['payload'] = self.payload
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayPayAppSmartwearManagementSyncModel()
-        if 'command' in d:
-            o.command = d['command']
-        if 'payload' in d:
-            o.payload = d['payload']
-        return o
-
-
+@dataclass
+class AlipayPayAppSmartwearManagementSyncModel(AlipayModel):
+    command: Optional[str] = None
+    payload: Optional[str] = None

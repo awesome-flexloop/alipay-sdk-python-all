@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class PublicTestProd(object):
-
-    def __init__(self):
-        self._sss = None
-
-    @property
-    def sss(self):
-        return self._sss
-
-    @sss.setter
-    def sss(self, value):
-        self._sss = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.sss:
-            if hasattr(self.sss, 'to_alipay_dict'):
-                params['sss'] = self.sss.to_alipay_dict()
-            else:
-                params['sss'] = self.sss
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = PublicTestProd()
-        if 'sss' in d:
-            o.sss = d['sss']
-        return o
-
-
+@dataclass
+class PublicTestProd(AlipayModel):
+    sss: Optional[str] = None

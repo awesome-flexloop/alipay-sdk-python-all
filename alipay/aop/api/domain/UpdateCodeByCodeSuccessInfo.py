@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class UpdateCodeByCodeSuccessInfo(object):
-
-    def __init__(self):
-        self._source_item_code = None
-
-    @property
-    def source_item_code(self):
-        return self._source_item_code
-
-    @source_item_code.setter
-    def source_item_code(self, value):
-        self._source_item_code = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.source_item_code:
-            if hasattr(self.source_item_code, 'to_alipay_dict'):
-                params['source_item_code'] = self.source_item_code.to_alipay_dict()
-            else:
-                params['source_item_code'] = self.source_item_code
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = UpdateCodeByCodeSuccessInfo()
-        if 'source_item_code' in d:
-            o.source_item_code = d['source_item_code']
-        return o
-
-
+@dataclass
+class UpdateCodeByCodeSuccessInfo(AlipayModel):
+    source_item_code: Optional[str] = None

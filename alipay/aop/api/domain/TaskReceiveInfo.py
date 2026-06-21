@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class TaskReceiveInfo(object):
-
-    def __init__(self):
-        self._msg = None
-        self._result = None
-
-    @property
-    def msg(self):
-        return self._msg
-
-    @msg.setter
-    def msg(self, value):
-        self._msg = value
-    @property
-    def result(self):
-        return self._result
-
-    @result.setter
-    def result(self, value):
-        self._result = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.msg:
-            if hasattr(self.msg, 'to_alipay_dict'):
-                params['msg'] = self.msg.to_alipay_dict()
-            else:
-                params['msg'] = self.msg
-        if self.result:
-            if hasattr(self.result, 'to_alipay_dict'):
-                params['result'] = self.result.to_alipay_dict()
-            else:
-                params['result'] = self.result
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = TaskReceiveInfo()
-        if 'msg' in d:
-            o.msg = d['msg']
-        if 'result' in d:
-            o.result = d['result']
-        return o
-
-
+@dataclass
+class TaskReceiveInfo(AlipayModel):
+    msg: Optional[str] = None
+    result: Optional[str] = None

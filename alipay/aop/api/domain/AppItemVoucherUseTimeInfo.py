@@ -1,78 +1,14 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.AppItemAbsolutePeriodInfo import AppItemAbsolutePeriodInfo
 from alipay.aop.api.domain.AppItemRelativePeriodInfo import AppItemRelativePeriodInfo
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AppItemVoucherUseTimeInfo(object):
-
-    def __init__(self):
-        self._app_item_absolute_period_info = None
-        self._app_item_relative_period_info = None
-        self._period_type = None
-
-    @property
-    def app_item_absolute_period_info(self):
-        return self._app_item_absolute_period_info
-
-    @app_item_absolute_period_info.setter
-    def app_item_absolute_period_info(self, value):
-        if isinstance(value, AppItemAbsolutePeriodInfo):
-            self._app_item_absolute_period_info = value
-        else:
-            self._app_item_absolute_period_info = AppItemAbsolutePeriodInfo.from_alipay_dict(value)
-    @property
-    def app_item_relative_period_info(self):
-        return self._app_item_relative_period_info
-
-    @app_item_relative_period_info.setter
-    def app_item_relative_period_info(self, value):
-        if isinstance(value, AppItemRelativePeriodInfo):
-            self._app_item_relative_period_info = value
-        else:
-            self._app_item_relative_period_info = AppItemRelativePeriodInfo.from_alipay_dict(value)
-    @property
-    def period_type(self):
-        return self._period_type
-
-    @period_type.setter
-    def period_type(self, value):
-        self._period_type = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.app_item_absolute_period_info:
-            if hasattr(self.app_item_absolute_period_info, 'to_alipay_dict'):
-                params['app_item_absolute_period_info'] = self.app_item_absolute_period_info.to_alipay_dict()
-            else:
-                params['app_item_absolute_period_info'] = self.app_item_absolute_period_info
-        if self.app_item_relative_period_info:
-            if hasattr(self.app_item_relative_period_info, 'to_alipay_dict'):
-                params['app_item_relative_period_info'] = self.app_item_relative_period_info.to_alipay_dict()
-            else:
-                params['app_item_relative_period_info'] = self.app_item_relative_period_info
-        if self.period_type:
-            if hasattr(self.period_type, 'to_alipay_dict'):
-                params['period_type'] = self.period_type.to_alipay_dict()
-            else:
-                params['period_type'] = self.period_type
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AppItemVoucherUseTimeInfo()
-        if 'app_item_absolute_period_info' in d:
-            o.app_item_absolute_period_info = d['app_item_absolute_period_info']
-        if 'app_item_relative_period_info' in d:
-            o.app_item_relative_period_info = d['app_item_relative_period_info']
-        if 'period_type' in d:
-            o.period_type = d['period_type']
-        return o
-
-
+@dataclass
+class AppItemVoucherUseTimeInfo(AlipayModel):
+    app_item_absolute_period_info: Optional[AppItemAbsolutePeriodInfo] = None
+    app_item_relative_period_info: Optional[AppItemRelativePeriodInfo] = None
+    period_type: Optional[str] = None

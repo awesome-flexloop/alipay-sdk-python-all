@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayBossFncInvoiceMailinfoQueryModel(object):
-
-    def __init__(self):
-        self._mail_id = None
-
-    @property
-    def mail_id(self):
-        return self._mail_id
-
-    @mail_id.setter
-    def mail_id(self, value):
-        self._mail_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.mail_id:
-            if hasattr(self.mail_id, 'to_alipay_dict'):
-                params['mail_id'] = self.mail_id.to_alipay_dict()
-            else:
-                params['mail_id'] = self.mail_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayBossFncInvoiceMailinfoQueryModel()
-        if 'mail_id' in d:
-            o.mail_id = d['mail_id']
-        return o
-
-
+@dataclass
+class AlipayBossFncInvoiceMailinfoQueryModel(AlipayModel):
+    mail_id: Optional[str] = None

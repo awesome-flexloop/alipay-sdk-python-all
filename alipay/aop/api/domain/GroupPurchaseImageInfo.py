@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class GroupPurchaseImageInfo(object):
-
-    def __init__(self):
-        self._image_pic = None
-
-    @property
-    def image_pic(self):
-        return self._image_pic
-
-    @image_pic.setter
-    def image_pic(self, value):
-        self._image_pic = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.image_pic:
-            if hasattr(self.image_pic, 'to_alipay_dict'):
-                params['image_pic'] = self.image_pic.to_alipay_dict()
-            else:
-                params['image_pic'] = self.image_pic
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = GroupPurchaseImageInfo()
-        if 'image_pic' in d:
-            o.image_pic = d['image_pic']
-        return o
-
-
+@dataclass
+class GroupPurchaseImageInfo(AlipayModel):
+    image_pic: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayUserAntpaasUseridGetModel(object):
-
-    def __init__(self):
-        self._logon_id = None
-
-    @property
-    def logon_id(self):
-        return self._logon_id
-
-    @logon_id.setter
-    def logon_id(self, value):
-        self._logon_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.logon_id:
-            if hasattr(self.logon_id, 'to_alipay_dict'):
-                params['logon_id'] = self.logon_id.to_alipay_dict()
-            else:
-                params['logon_id'] = self.logon_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayUserAntpaasUseridGetModel()
-        if 'logon_id' in d:
-            o.logon_id = d['logon_id']
-        return o
-
-
+@dataclass
+class AlipayUserAntpaasUseridGetModel(AlipayModel):
+    logon_id: Optional[str] = None

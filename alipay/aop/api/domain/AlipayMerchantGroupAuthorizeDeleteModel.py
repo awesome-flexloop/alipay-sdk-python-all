@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayMerchantGroupAuthorizeDeleteModel(object):
-
-    def __init__(self):
-        self._authorize_id = None
-
-    @property
-    def authorize_id(self):
-        return self._authorize_id
-
-    @authorize_id.setter
-    def authorize_id(self, value):
-        self._authorize_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.authorize_id:
-            if hasattr(self.authorize_id, 'to_alipay_dict'):
-                params['authorize_id'] = self.authorize_id.to_alipay_dict()
-            else:
-                params['authorize_id'] = self.authorize_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayMerchantGroupAuthorizeDeleteModel()
-        if 'authorize_id' in d:
-            o.authorize_id = d['authorize_id']
-        return o
-
-
+@dataclass
+class AlipayMerchantGroupAuthorizeDeleteModel(AlipayModel):
+    authorize_id: Optional[str] = None

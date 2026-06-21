@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AntfortuneFinresearchCopilotConsultQueryModel(object):
-
-    def __init__(self):
-        self._consult_id = None
-
-    @property
-    def consult_id(self):
-        return self._consult_id
-
-    @consult_id.setter
-    def consult_id(self, value):
-        self._consult_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.consult_id:
-            if hasattr(self.consult_id, 'to_alipay_dict'):
-                params['consult_id'] = self.consult_id.to_alipay_dict()
-            else:
-                params['consult_id'] = self.consult_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AntfortuneFinresearchCopilotConsultQueryModel()
-        if 'consult_id' in d:
-            o.consult_id = d['consult_id']
-        return o
-
-
+@dataclass
+class AntfortuneFinresearchCopilotConsultQueryModel(AlipayModel):
+    consult_id: Optional[str] = None

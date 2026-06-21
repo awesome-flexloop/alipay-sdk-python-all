@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class DeliverySendGuide(object):
-
-    def __init__(self):
-        self._delivery_guide_url = None
-
-    @property
-    def delivery_guide_url(self):
-        return self._delivery_guide_url
-
-    @delivery_guide_url.setter
-    def delivery_guide_url(self, value):
-        self._delivery_guide_url = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.delivery_guide_url:
-            if hasattr(self.delivery_guide_url, 'to_alipay_dict'):
-                params['delivery_guide_url'] = self.delivery_guide_url.to_alipay_dict()
-            else:
-                params['delivery_guide_url'] = self.delivery_guide_url
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = DeliverySendGuide()
-        if 'delivery_guide_url' in d:
-            o.delivery_guide_url = d['delivery_guide_url']
-        return o
-
-
+@dataclass
+class DeliverySendGuide(AlipayModel):
+    delivery_guide_url: Optional[str] = None

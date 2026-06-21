@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayDataDataserviceAntdataassetsClearnodeCreateModel(object):
-
-    def __init__(self):
-        self._guid = None
-
-    @property
-    def guid(self):
-        return self._guid
-
-    @guid.setter
-    def guid(self, value):
-        self._guid = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.guid:
-            if hasattr(self.guid, 'to_alipay_dict'):
-                params['guid'] = self.guid.to_alipay_dict()
-            else:
-                params['guid'] = self.guid
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayDataDataserviceAntdataassetsClearnodeCreateModel()
-        if 'guid' in d:
-            o.guid = d['guid']
-        return o
-
-
+@dataclass
+class AlipayDataDataserviceAntdataassetsClearnodeCreateModel(AlipayModel):
+    guid: Optional[str] = None

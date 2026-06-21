@@ -1,44 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
 from alipay.aop.api.domain.BenefitDisplayInfoResponse import BenefitDisplayInfoResponse
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class BenefitRight(object):
-
-    def __init__(self):
-        self._display_info = None
-
-    @property
-    def display_info(self):
-        return self._display_info
-
-    @display_info.setter
-    def display_info(self, value):
-        if isinstance(value, BenefitDisplayInfoResponse):
-            self._display_info = value
-        else:
-            self._display_info = BenefitDisplayInfoResponse.from_alipay_dict(value)
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.display_info:
-            if hasattr(self.display_info, 'to_alipay_dict'):
-                params['display_info'] = self.display_info.to_alipay_dict()
-            else:
-                params['display_info'] = self.display_info
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = BenefitRight()
-        if 'display_info' in d:
-            o.display_info = d['display_info']
-        return o
-
-
+@dataclass
+class BenefitRight(AlipayModel):
+    display_info: Optional[BenefitDisplayInfoResponse] = None

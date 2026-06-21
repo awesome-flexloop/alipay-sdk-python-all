@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceIotDeviceAudioQueryModel(object):
-
-    def __init__(self):
-        self._biz_tid = None
-
-    @property
-    def biz_tid(self):
-        return self._biz_tid
-
-    @biz_tid.setter
-    def biz_tid(self, value):
-        self._biz_tid = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.biz_tid:
-            if hasattr(self.biz_tid, 'to_alipay_dict'):
-                params['biz_tid'] = self.biz_tid.to_alipay_dict()
-            else:
-                params['biz_tid'] = self.biz_tid
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceIotDeviceAudioQueryModel()
-        if 'biz_tid' in d:
-            o.biz_tid = d['biz_tid']
-        return o
-
-
+@dataclass
+class AlipayCommerceIotDeviceAudioQueryModel(AlipayModel):
+    biz_tid: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayCommerceIotAdvertiserAdCancelModel(object):
-
-    def __init__(self):
-        self._id = None
-
-    @property
-    def id(self):
-        return self._id
-
-    @id.setter
-    def id(self, value):
-        self._id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.id:
-            if hasattr(self.id, 'to_alipay_dict'):
-                params['id'] = self.id.to_alipay_dict()
-            else:
-                params['id'] = self.id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayCommerceIotAdvertiserAdCancelModel()
-        if 'id' in d:
-            o.id = d['id']
-        return o
-
-
+@dataclass
+class AlipayCommerceIotAdvertiserAdCancelModel(AlipayModel):
+    id: Optional[str] = None

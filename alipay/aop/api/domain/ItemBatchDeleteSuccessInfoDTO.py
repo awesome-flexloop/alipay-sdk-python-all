@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class ItemBatchDeleteSuccessInfoDTO(object):
-
-    def __init__(self):
-        self._item_code = None
-
-    @property
-    def item_code(self):
-        return self._item_code
-
-    @item_code.setter
-    def item_code(self, value):
-        self._item_code = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.item_code:
-            if hasattr(self.item_code, 'to_alipay_dict'):
-                params['item_code'] = self.item_code.to_alipay_dict()
-            else:
-                params['item_code'] = self.item_code
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = ItemBatchDeleteSuccessInfoDTO()
-        if 'item_code' in d:
-            o.item_code = d['item_code']
-        return o
-
-
+@dataclass
+class ItemBatchDeleteSuccessInfoDTO(AlipayModel):
+    item_code: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class BaseOpenApiResponseHeaderDTO(object):
-
-    def __init__(self):
-        self._status_code = None
-
-    @property
-    def status_code(self):
-        return self._status_code
-
-    @status_code.setter
-    def status_code(self, value):
-        self._status_code = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.status_code:
-            if hasattr(self.status_code, 'to_alipay_dict'):
-                params['status_code'] = self.status_code.to_alipay_dict()
-            else:
-                params['status_code'] = self.status_code
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = BaseOpenApiResponseHeaderDTO()
-        if 'status_code' in d:
-            o.status_code = d['status_code']
-        return o
-
-
+@dataclass
+class BaseOpenApiResponseHeaderDTO(AlipayModel):
+    status_code: Optional[str] = None

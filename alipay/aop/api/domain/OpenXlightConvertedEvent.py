@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class OpenXlightConvertedEvent(object):
-
-    def __init__(self):
-        self._event = None
-        self._name = None
-
-    @property
-    def event(self):
-        return self._event
-
-    @event.setter
-    def event(self, value):
-        self._event = value
-    @property
-    def name(self):
-        return self._name
-
-    @name.setter
-    def name(self, value):
-        self._name = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.event:
-            if hasattr(self.event, 'to_alipay_dict'):
-                params['event'] = self.event.to_alipay_dict()
-            else:
-                params['event'] = self.event
-        if self.name:
-            if hasattr(self.name, 'to_alipay_dict'):
-                params['name'] = self.name.to_alipay_dict()
-            else:
-                params['name'] = self.name
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = OpenXlightConvertedEvent()
-        if 'event' in d:
-            o.event = d['event']
-        if 'name' in d:
-            o.name = d['name']
-        return o
-
-
+@dataclass
+class OpenXlightConvertedEvent(AlipayModel):
+    event: Optional[str] = None
+    name: Optional[str] = None

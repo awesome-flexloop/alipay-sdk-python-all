@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class InsurancePeriod(object):
-
-    def __init__(self):
-        self._period = None
-        self._period_unit = None
-
-    @property
-    def period(self):
-        return self._period
-
-    @period.setter
-    def period(self, value):
-        self._period = value
-    @property
-    def period_unit(self):
-        return self._period_unit
-
-    @period_unit.setter
-    def period_unit(self, value):
-        self._period_unit = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.period:
-            if hasattr(self.period, 'to_alipay_dict'):
-                params['period'] = self.period.to_alipay_dict()
-            else:
-                params['period'] = self.period
-        if self.period_unit:
-            if hasattr(self.period_unit, 'to_alipay_dict'):
-                params['period_unit'] = self.period_unit.to_alipay_dict()
-            else:
-                params['period_unit'] = self.period_unit
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = InsurancePeriod()
-        if 'period' in d:
-            o.period = d['period']
-        if 'period_unit' in d:
-            o.period_unit = d['period_unit']
-        return o
-
-
+@dataclass
+class InsurancePeriod(AlipayModel):
+    period: Optional[str] = None
+    period_unit: Optional[str] = None

@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryModel(object):
-
-    def __init__(self):
-        self._record_id = None
-
-    @property
-    def record_id(self):
-        return self._record_id
-
-    @record_id.setter
-    def record_id(self, value):
-        self._record_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.record_id:
-            if hasattr(self.record_id, 'to_alipay_dict'):
-                params['record_id'] = self.record_id.to_alipay_dict()
-            else:
-                params['record_id'] = self.record_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryModel()
-        if 'record_id' in d:
-            o.record_id = d['record_id']
-        return o
-
-
+@dataclass
+class AlipayOpenSpNordermaterialsapplyMaterialsrecordQueryModel(AlipayModel):
+    record_id: Optional[str] = None

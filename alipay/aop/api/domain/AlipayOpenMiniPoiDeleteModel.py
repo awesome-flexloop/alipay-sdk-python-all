@@ -1,40 +1,10 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class AlipayOpenMiniPoiDeleteModel(object):
-
-    def __init__(self):
-        self._poi_id = None
-
-    @property
-    def poi_id(self):
-        return self._poi_id
-
-    @poi_id.setter
-    def poi_id(self, value):
-        self._poi_id = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.poi_id:
-            if hasattr(self.poi_id, 'to_alipay_dict'):
-                params['poi_id'] = self.poi_id.to_alipay_dict()
-            else:
-                params['poi_id'] = self.poi_id
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = AlipayOpenMiniPoiDeleteModel()
-        if 'poi_id' in d:
-            o.poi_id = d['poi_id']
-        return o
-
-
+@dataclass
+class AlipayOpenMiniPoiDeleteModel(AlipayModel):
+    poi_id: Optional[str] = None

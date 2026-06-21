@@ -1,55 +1,11 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import json
+from dataclasses import dataclass
+from typing import Optional
 
-from alipay.aop.api.constant.ParamConstants import *
+from alipay.aop.api.util.AlipayModel import AlipayModel
 
-
-class KbdishPropertyValueInfo(object):
-
-    def __init__(self):
-        self._sort = None
-        self._value = None
-
-    @property
-    def sort(self):
-        return self._sort
-
-    @sort.setter
-    def sort(self, value):
-        self._sort = value
-    @property
-    def value(self):
-        return self._value
-
-    @value.setter
-    def value(self, value):
-        self._value = value
-
-
-    def to_alipay_dict(self):
-        params = dict()
-        if self.sort:
-            if hasattr(self.sort, 'to_alipay_dict'):
-                params['sort'] = self.sort.to_alipay_dict()
-            else:
-                params['sort'] = self.sort
-        if self.value:
-            if hasattr(self.value, 'to_alipay_dict'):
-                params['value'] = self.value.to_alipay_dict()
-            else:
-                params['value'] = self.value
-        return params
-
-    @staticmethod
-    def from_alipay_dict(d):
-        if not d:
-            return None
-        o = KbdishPropertyValueInfo()
-        if 'sort' in d:
-            o.sort = d['sort']
-        if 'value' in d:
-            o.value = d['value']
-        return o
-
-
+@dataclass
+class KbdishPropertyValueInfo(AlipayModel):
+    sort: Optional[str] = None
+    value: Optional[str] = None
